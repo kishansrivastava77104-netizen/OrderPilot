@@ -1,0 +1,44 @@
+[
+  {
+    "order_id": "A123",
+    "customer_name": "Aarav Sharma",
+    "product_name": "Wireless Earbuds",
+    "status": "Shipped",
+    "estimated_delivery": "2026-12-25"
+  },
+  {
+    "order_id": "B456",
+    "customer_name": "Priya Verma",
+    "product_name": "Mechanical Keyboard",
+    "status": "Processing",
+    "estimated_delivery": "2026-12-29"
+  },
+  {
+    "order_id": "C789",
+    "customer_name": "Rahul Singh",
+    "product_name": "Smart Watch",
+    "status": "Out for delivery",
+    "estimated_delivery": "2026-12-22"
+  },
+  {
+    "order_id": "D234",
+    "customer_name": "Sneha Gupta",
+    "product_name": "Laptop Stand",
+    "status": "Delivered",
+    "estimated_delivery": "2026-12-18"
+  },
+  {
+    "order_id": "E567",
+    "customer_name": "Imran Khan",
+    "product_name": "USB-C Hub",
+    "status": "Delayed",
+    "estimated_delivery": "2026-12-31"
+  },
+  {
+    "order_id": "F890",
+    "customer_name": "Ananya Iyer",
+    "product_name": "Desk Lamp",
+    "status": "Cancelled",
+    "estimated_delivery": null
+  }
+]
