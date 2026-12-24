@@ -1,26 +1,24 @@
 # OrderPilot 
 
-**AI-Powered Order Status Assistant**
+**CLI Order Status Assistant powered by Google Gemini**
 
-OrderPilot is a Python-based CLI application that uses the **Google Gemini API and function calling** to answer customer questions about order status.
+OrderPilot is a CLI order status assistant built in Python using the Gemini Interactions API and function calling. The model decides when it needs to look up an order from `orders.json` and when it can reply directly without calling a tool.
 
-Instead of guessing order details, the AI model decides when to call a Python function to retrieve real information from a local `orders.json` file.
+Built for the **SkillMe AI Engineer Internship – Week 1: Your First Tool-Calling LLM Call**.
 
-Built as part of the **SkillMe AI Engineer Internship – Week 1: Your First Tool-Calling LLM Call**.
+All data in `orders.json` is dummy data created for demonstration purposes.
 
-All order records are dummy data created for demonstration purposes.
+## Features
 
-##  Features
-
-- AI-powered order status assistance
-- Gemini function calling
+- AI-powered order status assistant
+- Gemini API integration
+- Function calling with Python
 - Automatic tool selection by the model
-- Order lookup using Python functions
-- JSON-based sample order database
-- Honest handling of unknown order IDs
-- Direct responses to general questions without unnecessary tool calls
-- Debug mode to inspect model steps and tool results
-- Environment-variable-based API key configuration
+- Order lookup from JSON data
+- Handles unknown order IDs honestly
+- Answers general questions without unnecessary tool calls
+- Debug mode to inspect raw model steps and tool results
+- API key management using environment variables
 
 ## Project Structure
 
@@ -35,17 +33,17 @@ OrderPilot/
 └── README.md
 ```
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Google Gemini API
-- Google Gen AI SDK
+- Google Gen AI SDK (`google-genai`)
 - Function Calling
 - JSON
 - python-dotenv
 - Environment Variables
 
-## ⚙️ Setup and Installation
+## Setup and Installation
 
 ### 1. Clone the repository
 
@@ -73,23 +71,27 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 5. Configure your API key
+### 5. Create your environment file
 
-Create your environment file:
+**PowerShell:**
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+**CMD:**
 
-Open `.env` and add your API key:
-
-```env
-GEMINI_API_KEY=your_api_key_here
+```bat
+copy .env.example .env
 ```
 
-If your project supports model configuration, set the model used by your application:
+Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey) and add it to `.env`:
+
+```env
+GEMINI_API_KEY=your_key_here
+```
+
+The default model is configured in the project. If you need to change it, use the model setting supported by your `main.py`:
 
 ```env
 GEMINI_MODEL=your_model_name
@@ -97,9 +99,9 @@ GEMINI_MODEL=your_model_name
 
 Never upload your actual `.env` file or API key to GitHub.
 
-##  Run the Project
+## Run the Project
 
-Start the assistant:
+Start OrderPilot:
 
 ```powershell
 .\.venv\Scripts\python.exe main.py
@@ -111,23 +113,25 @@ Run in debug mode:
 .\.venv\Scripts\python.exe main.py --debug
 ```
 
-Debug mode displays the model steps and tool execution results.
+`--debug` prints the raw model steps and tool results.
 
-##  Function-Calling Workflow
+## Function-Calling Workflow
 
 OrderPilot follows this process:
 
-1. The user asks a question about an order.
-2. Gemini analyzes the request.
-3. The model decides whether it needs the `lookup_order_status` function.
+1. The user enters an order-related question.
+2. Gemini analyzes the user's request.
+3. The model decides whether it needs to call `lookup_order_status`.
 4. Python executes the requested function.
-5. The function retrieves information from `orders.json`.
-6. The tool result is returned to the model.
-7. Gemini generates a final natural-language response.
+5. The function retrieves order information from `orders.json`.
+6. The tool result is sent back to Gemini.
+7. Gemini generates a final natural-language response using the retrieved information.
+
+This allows the model to answer order-related questions using tool-grounded data instead of guessing.
 
 ## Example
 
-**Known Order**
+### Known Order
 
 ```text
 User: Where is order A123?
@@ -137,7 +141,7 @@ has been shipped and is estimated to be delivered on
 2026-12-25.
 ```
 
-**Unknown Order**
+### Unknown Order
 
 ```text
 User: Check order XYZ999
@@ -146,27 +150,36 @@ OrderPilot: I couldn't find an order with the ID XYZ999.
 Please check the order ID and try again.
 ```
 
-##  Quick Checks
+## Quick Checks
 
-- [ ] Known order ID returns correct information.
-- [ ] Unknown order ID returns a not-found response.
-- [ ] General questions can be answered without an unnecessary tool call.
-- [ ] Debug mode displays the tool-calling process.
-- [ ] Missing API key produces a clear error message.
-- [ ] API keys are not committed to GitHub.
+Run the application with `--debug` and verify:
+
+- [ ] `Where is order A123?` calls `lookup_order_status` and returns Shipped / 2026-12-25.
+- [ ] `Check order XYZ999` calls `lookup_order_status` and reports not found.
+- [ ] `What is Python?` replies without an unnecessary tool call.
+- [ ] `Check order ###` asks for a valid ID instead of crashing.
+- [ ] Pressing Enter on a blank line prints `Type a question first.`
+- [ ] Running without `GEMINI_API_KEY` shows a clear missing-key message.
+
+### Test the lookup function independently
+
+```powershell
+.\.venv\Scripts\python.exe -c "from main import lookup_order_status as f; print(f('A123')); print(f('')); print(f(None))"
+```
 
 ## Learning Outcomes
 
 Through this project, I learned:
 
 - How LLM function calling works.
-- How to define and connect Python tools to an AI model.
-- How to process model-requested function calls.
+- How to define Python functions as AI tools.
+- How to connect Gemini with custom Python functions.
+- How to process model-requested tool calls.
 - How to return tool results to an LLM.
-- How to build a simple AI-powered CLI application.
-- How to manage API keys using environment variables.
+- How to build an AI-powered CLI application.
+- How to manage API keys securely using environment variables.
 
-##  Internship
+## Internship
 
 This project was built during the remote [AI Engineer Internship](https://www.skill-me-intern.in/internships/ai-engineer) at [SkillMe](https://www.skill-me-intern.in/).
 
